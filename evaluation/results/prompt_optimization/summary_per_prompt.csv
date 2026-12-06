@@ -1,0 +1,8 @@
+prompt,runs,correct,correct_ou_acceptable,format,lit_donnees,tous_outils,lecture_adaptative,fenetres,appels_repetes,erreurs_outils,taux_non_appuyes,timesteps_futurs,docs_critiques,appels,duree_min,tokens_max,erreurs_run
+P0_original,6,0.17,1.0,1.0,1.0,1.0,0.0,2.0,0.0,3.0,0.0,0,0.0,9.0,5.12,14992,0
+P1_instructions,6,0.0,0.83,1.0,1.0,1.0,0.0,2.0,6.0,6.0,0.0,0,0.0,12.0,6.34,15343,0
+P2_read_data,6,0.33,0.83,1.0,1.0,1.0,0.0,2.0,0.67,0.67,0.02,0,0.0,6.67,4.87,15119,0
+P3_all_tools,6,0.0,0.83,1.0,1.0,1.0,0.0,2.0,6.0,6.33,0.0,0,0.0,12.33,5.76,15607,0
+P4_adaptive,6,0.17,0.83,1.0,1.0,1.0,0.33,2.33,0.33,0.67,0.06,0,0.0,7.67,5.48,20984,0
+P5_no_hallucination,6,0.33,0.83,1.0,1.0,1.0,0.17,2.17,0.0,0.5,0.02,0,0.0,7.0,5.1,21116,0
+P6_critical_docs,6,0.0,0.67,0.83,1.0,1.0,0.33,3.0,5.0,7.17,0.0,0,0.0,16.17,7.93,32593,1
