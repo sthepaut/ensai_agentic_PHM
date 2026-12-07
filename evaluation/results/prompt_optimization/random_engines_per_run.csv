@@ -1,0 +1,19 @@
+config,trajectory_id,scenario,event_start,attendue,recommandation,note,format_respecte,nb_appels_outils,duree_s,tokens_entree_max,erreur,lit_ancien,lit_recent,lit_donnees,outils_utilises,tous_outils,fenetres_distinctes,lecture_adaptative,appels_repetes,erreurs_outils,nombres_cites,nombres_non_appuyes,taux_non_appuyes,exemples_non_appuyes,timesteps_futurs,docs_critiques_cites
+P0_original,39,normal,,continue_monitoring,intensify_monitoring,acceptable,True,9,458.1,14963,,True,True,True,3,True,2,False,0,3,8,0,0.0,,0,0
+P0_original,168,normal,,continue_monitoring,continue_monitoring,correct,True,9,480.7,14968,,True,True,True,3,True,2,False,0,3,16,0,0.0,,0,0
+P0_original,76,fouling,93.0,engine_inspection,intensify_monitoring,acceptable,True,9,408.5,14846,,True,True,True,3,True,2,False,0,3,15,2,0.133,"-0.0139, -0.0042",0,0
+P0_original,127,fouling,162.0,engine_inspection,intensify_monitoring,acceptable,True,9,514.5,14902,,True,True,True,3,True,2,False,0,3,8,0,0.0,,0,0
+P0_original,23,sensor_drift,140.0,sensor_check,intensify_monitoring,acceptable,True,9,515.7,14959,,True,True,True,3,True,2,False,0,3,10,0,0.0,,0,0
+P0_original,77,sensor_drift,154.0,sensor_check,intensify_monitoring,acceptable,True,9,888.6,14900,,True,True,True,3,True,2,False,0,3,8,0,0.0,,0,0
+P5_no_hallucination,39,normal,,continue_monitoring,continue_monitoring,correct,True,6,471.6,15354,,True,True,True,3,True,2,False,0,0,4,0,0.0,,0,0
+P5_no_hallucination,168,normal,,continue_monitoring,intensify_monitoring,acceptable,True,6,608.0,15367,,True,True,True,3,True,2,False,0,0,6,0,0.0,,0,0
+P5_no_hallucination,76,fouling,93.0,engine_inspection,intensify_monitoring,acceptable,True,6,342.9,15245,,True,True,True,3,True,2,False,0,0,1,0,0.0,,0,0
+P5_no_hallucination,127,fouling,162.0,engine_inspection,intensify_monitoring,acceptable,True,6,259.8,15301,,True,True,True,3,True,2,False,0,0,2,0,0.0,,0,0
+P5_no_hallucination,23,sensor_drift,140.0,sensor_check,intensify_monitoring,acceptable,True,12,466.8,21189,,True,True,True,3,True,3,True,0,3,0,0,0.0,,0,0
+P5_no_hallucination,77,sensor_drift,154.0,sensor_check,intensify_monitoring,acceptable,True,6,235.2,15299,,True,True,True,3,True,2,False,0,0,4,0,0.0,,0,0
+P5_plus_rule,39,normal,,continue_monitoring,continue_monitoring,correct,True,7,228.8,15612,,True,True,True,4,True,2,False,0,0,6,0,0.0,,0,0
+P5_plus_rule,168,normal,,continue_monitoring,continue_monitoring,correct,True,8,300.1,15804,,True,True,True,4,True,2,False,0,0,7,0,0.0,,0,0
+P5_plus_rule,76,fouling,93.0,engine_inspection,engine_inspection,correct,True,8,311.7,15690,,True,True,True,4,True,2,False,0,0,7,1,0.143,12.5,0,0
+P5_plus_rule,127,fouling,162.0,engine_inspection,continue_monitoring,wrong,True,7,248.4,15550,,True,True,True,4,True,2,False,0,0,7,0,0.0,,0,0
+P5_plus_rule,23,sensor_drift,140.0,sensor_check,continue_monitoring,wrong,True,7,228.9,15607,,True,True,True,4,True,2,False,0,0,8,0,0.0,,0,0
+P5_plus_rule,77,sensor_drift,154.0,sensor_check,continue_monitoring,wrong,True,7,227.4,15549,,True,True,True,4,True,2,False,0,0,6,0,0.0,,0,0
