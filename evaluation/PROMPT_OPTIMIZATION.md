@@ -31,6 +31,10 @@ Run date: 2026-12-06. Model: `qwen3:8b` (Ollama, thinking mode off, temperature 
 - **Longer prompts are less robust.** P6 (the longest) is the only prompt with a run that
   never answered (63 tool calls, 21.5 min, context full).
 
+Follow-up (section 5): on 6 random engines P0 and P5 score the same, the threshold rule
+given as a tool is copied by the agent in 11 of 12 runs, and thinking mode is 5x slower
+without better answers.
+
 Recommended prompt for now: **P5** (best decisions with P2, more numbers given with fewer
 unsupported ones, short runs). The main gains to expect next are from the tools (window
 statistics instead of raw rows) and from more test cases, not from longer prompts (section 8).
@@ -304,6 +308,49 @@ Source: `results/prompt_optimization/summary_per_prompt.csv` and `per_run.csv`.
 | 5 | sensor drift (sensor check) | intensify | ~~continue~~ | intensify | intensify | intensify | intensify | ~~continue~~ |
 
 **bold** = correct, plain = acceptable, ~~struck~~ = wrong.
+
+### Follow-up runs (2026-12-06, afternoon)
+
+The main grid used engines 0-5, i.e. the first two engines of each scenario: not a random
+sample. Three follow-ups, same settings and checks (scripts `evaluation/run_random_check.py`
+and `evaluation/run_prompt_variants.py`):
+
+**a) Random engines.** 2 normal, 2 fouling, 2 sensor drift drawn at random from 0-199
+(excluding 0-5, seed 2026): engines 39, 168 (normal), 76, 127 (fouling), 23, 77 (drift).
+
+| Config | Correct | Acceptable | Wrong | Tool errors/run | Min/run |
+|---|---|---|---|---|---|
+| P0_original | 1 | 5 | 0 | 3.0 | 9.1 |
+| P5_no_hallucination | 1 | 5 | 0 | 0.5 | 6.6 |
+| P5 + threshold rule as a tool | 3 | 0 | 3 | 0.0 | 4.3 |
+| Threshold rule alone | 3 | - | 3 | - | - |
+
+| Engine | 39 normal | 168 normal | 76 fouling | 127 fouling | 23 drift | 77 drift |
+|---|---|---|---|---|---|---|
+| P0 | intensify | continue ✓ | intensify | intensify | intensify | intensify |
+| P5 | continue ✓ | intensify | intensify | intensify | intensify | intensify |
+| P5 + rule | continue ✓ | continue ✓ | inspection ✓ | continue ✗ | continue ✗ | continue ✗ |
+| Rule alone | continue ✓ | continue ✓ | inspection ✓ | continue ✗ | continue ✗ | continue ✗ |
+
+Same pattern as on engines 0-5: without the rule the agent never chooses inspection or
+sensor check. P0 and P5 score the same here, so P5's lead on engines 0-5 (2 vs 1 correct) is
+noise; P5 keeps fewer tool errors (P0 again asks for the future window first). 100 % data
+read and all tools used, no future timestep, 0 documents cited, 3 unsupported numbers out of 123.
+
+**b) Threshold rule as a tool** (`avec_baseline=True`, P5). Engines 0-5: 3 correct,
+1 acceptable, 2 wrong (first `engine_inspection` ever, engine 4). Random engines: see above.
+**The agent's recommendation equals the rule's in 11 of 12 runs**, mistakes included
+(fouling engine 1 and 127, all drift engines but one): the score gain comes from copying
+the rule, not from combining it with the data.
+
+**c) Thinking mode** (`think=True`, P5, engines 0-5). Stopped after 2 runs: 22.6 and
+29.2 min per run (5x slower). Engine 0 (normal): intensify (acceptable); engine 3 (normal):
+**engine inspection (wrong)**. Not better and too slow to evaluate on this laptop.
+
+**Checker fix.** The rule tool returns a Python dict; `table_resultat` tried to parse it as
+CSV, so its numbers were ignored and e.g. "251" (number of flights 0-250) was counted as
+unsupported. Dict outputs are now parsed as plain text and t + 1 is an allowed constant.
+The main-grid scores are unchanged (`per_run.csv` identical).
 
 ## 6. Findings
 
