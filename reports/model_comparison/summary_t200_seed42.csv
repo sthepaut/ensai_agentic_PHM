@@ -1,0 +1,5 @@
+model,answered,median_seconds,invalid_replies,mean_successful,runs_without_data,runs_comparing_windows,runs_citing_unrun_tools,distinct_decisions,mean_similarity,appropriate,events_flagged,false_alarms
+qwen3:8b,10,5.8,0,0.0,10,0,0,1,0.9319999999999999,5/10,0/5,0/5
+mistral:latest,10,40.75,0,1.2,0,0,0,1,0.9149334814415562,5/10,0/5,0/5
+deepseek-r1:8b,0,946.3,60,0.2,8,0,0,0,,0/10,0/5,0/5
+llama3.1:8b,10,5.9,0,0.0,10,0,10,1,1.0,5/10,0/5,0/5

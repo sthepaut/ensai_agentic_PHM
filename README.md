@@ -15,7 +15,7 @@ The first stage focuses on detection, analysis and inspection recommendations. A
 - Synthetic trajectories of engine observations under cruise conditions.
 - A pretrained inverse MLP with built-in normalisation.
 - A tool for computing a simplified thermal margin.
-- A knowledge base in `doc/`.
+- A knowledge base in `docs/`.
 - An introductory notebook in `notebooks/`.
 
 Three situations are considered: gradual ageing, compressor fouling and sensor drift. Knowing these possible scenarios does not reveal the actual scenario associated with each case to be analysed.
@@ -77,10 +77,10 @@ These additional tools should be implemented as functions that the agent can cal
 | `src/ensai_agentic_student/mlp_inverse.py` | MLP class and loading function |
 | `models/best_model.pt` | Model weights and scalers |
 | `data/trajectories/` | Data available in your installation |
-| `doc/` | Knowledge available to the agents |
+| `docs/` | Knowledge available to the agents |
 | `notebooks/` | Getting started and data exploration |
 
-The `doc/` directory is a resource for the agents. This README describes the assignment and implementation choices for students.
+The `docs/` directory is a resource for the agents. This README describes the assignment and implementation choices for students.
 
 ## 5. Installation and first call
 
@@ -122,7 +122,7 @@ indicateurs = estimation_indicateurs_mlp(historique)
 marges = marge_EGT(historique, temperature_limite=1150.0)
 ```
 
-Do not manually normalise the MLP inputs. Refer to `doc/` for units, operating ranges and interpretation limits.
+Do not manually normalise the MLP inputs. Refer to `docs/` for units, operating ranges and interpretation limits.
 
 ## 6. How do you connect an agent to the tools?
 

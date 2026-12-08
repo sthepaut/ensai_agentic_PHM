@@ -101,7 +101,7 @@ agent = create_agent(
         f"The decision timestep is {INSTANT_DECISION}. "
         "Use the tools to obtain facts. "
         "Windows contain at most 30 timesteps, including both endpoints. "
-        "The exposed tools wrap the Python functions described in doc/. "
+        "The exposed tools wrap the Python functions described in docs/. "
         "Distinguish findings, hypotheses, and recommendations; cite your sources.\n\n"
         + connaissances
     ),
