@@ -1,0 +1,9 @@
+variante,prompt,think,avec_baseline,trajectory_id,scenario,event_start,attendue,recommandation,note,format_respecte,nb_appels_outils,duree_s,tokens_entree_max,erreur,lit_ancien,lit_recent,lit_donnees,outils_utilises,tous_outils,fenetres_distinctes,lecture_adaptative,appels_repetes,erreurs_outils,nombres_cites,nombres_non_appuyes,taux_non_appuyes,exemples_non_appuyes,timesteps_futurs,docs_critiques_cites
+baseline,P5_no_hallucination,False,True,0,normal,,continue_monitoring,continue_monitoring,correct,True,8,274.8,15758,,True,True,True,4,True,2,False,0,0,7,1,0.143,25.5,0,0
+baseline,P5_no_hallucination,False,True,3,normal,,continue_monitoring,continue_monitoring,correct,True,8,220.3,15788,,True,True,True,4,True,2,False,0,0,4,0,0.0,,0,0
+baseline,P5_no_hallucination,False,True,1,fouling,169.0,engine_inspection,continue_monitoring,wrong,True,7,234.6,15637,,True,True,True,4,True,2,False,0,0,3,0,0.0,,0,0
+baseline,P5_no_hallucination,False,True,4,fouling,119.0,engine_inspection,engine_inspection,correct,True,7,212.7,15514,,True,True,True,4,True,2,False,0,0,3,0,0.0,,0,0
+baseline,P5_no_hallucination,False,True,2,sensor_drift,114.0,sensor_check,intensify_monitoring,acceptable,True,6,214.6,15386,,True,True,True,3,False,2,False,0,0,4,0,0.0,,0,0
+baseline,P5_no_hallucination,False,True,5,sensor_drift,100.0,sensor_check,continue_monitoring,wrong,True,7,236.4,15583,,True,True,True,4,True,2,False,0,0,4,0,0.0,,0,0
+think,P5_no_hallucination,True,False,0,normal,,continue_monitoring,intensify_monitoring,acceptable,True,6,1358.6,17401,,True,True,True,3,True,2,False,0,0,24,0,0.0,,0,0
+think,P5_no_hallucination,True,False,3,normal,,continue_monitoring,engine_inspection,wrong,True,6,1751.5,18196,,True,True,True,3,True,2,False,0,0,9,0,0.0,,0,0

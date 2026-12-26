@@ -5,12 +5,12 @@ in the ENSAI predictive maintenance project.
 
 ## Documents
 
-- [Mission and scope](01_objectif_et_perimetre.md)
-- [Measurements and operating conditions](02_mesures_et_conditions.md)
-- [Health indicators](03_indicateurs_de_sante.md)
-- [Scenarios and diagnosis](04_scenarios_et_diagnostic.md)
-- [Available tools](05_outils_disponibles.md)
-- [Decisions and justification](06_decisions_et_justification.md)
+- [Mission and scope](01_objectives_and_perimeters.md)
+- [Measurements and operating conditions](02_measurements_and_conditions.md)
+- [Health indicators](03_health_indicators.md)
+- [Scenarios and diagnosis](04_scenarios_and_diagnostics.md)
+- [Available tools](05_tools_available.md)
+- [Decisions and justification](06_decisions_and_justifications.md)
 
 ## Conventions
 

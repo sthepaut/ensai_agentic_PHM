@@ -71,10 +71,10 @@ def calculer_marge(debut: int, fin: int) -> str:
     return resultat.to_json(orient="records")
 
 
-fichiers = sorted((ROOT / "doc").glob("*.md"))
+fichiers = sorted((ROOT / "docs").glob("*.md"))
 
 if not fichiers:
-    raise FileNotFoundError("No documentation found in doc/.")
+    raise FileNotFoundError("No documentation found in docs/.")
 
 connaissances = "\n\n".join(
     f"DOCUMENT: {p.name}\n{p.read_text(encoding='utf-8')}"
@@ -101,7 +101,7 @@ agent = create_agent(
         f"The decision timestep is {INSTANT_DECISION}. "
         "Use the tools to obtain facts. "
         "Windows contain at most 30 timesteps, including both endpoints. "
-        "The exposed tools wrap the Python functions described in doc/. "
+        "The exposed tools wrap the Python functions described in docs/. "
         "Distinguish findings, hypotheses, and recommendations; cite your sources.\n\n"
         + connaissances
     ),

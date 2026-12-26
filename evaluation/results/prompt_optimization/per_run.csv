@@ -1,0 +1,44 @@
+prompt,trajectory_id,scenario,event_start,attendue,recommandation,note,format_respecte,nb_appels_outils,duree_s,tokens_entree_max,erreur,lit_ancien,lit_recent,lit_donnees,outils_utilises,tous_outils,fenetres_distinctes,lecture_adaptative,appels_repetes,erreurs_outils,nombres_cites,nombres_non_appuyes,taux_non_appuyes,exemples_non_appuyes,timesteps_futurs,docs_critiques_cites
+P0_original,0,normal,,continue_monitoring,continue_monitoring,correct,True,9,358.6,14930,,True,True,True,3,True,2,False,0,3,12,0,0.0,,0,0
+P0_original,3,normal,,continue_monitoring,intensify_monitoring,acceptable,True,9,262.8,14958,,True,True,True,3,True,2,False,0,3,12,0,0.0,,0,0
+P0_original,1,fouling,169.0,engine_inspection,intensify_monitoring,acceptable,True,9,256.1,14992,,True,True,True,3,True,2,False,0,3,4,0,0.0,,0,0
+P0_original,4,fouling,119.0,engine_inspection,intensify_monitoring,acceptable,True,9,282.0,14862,,True,True,True,3,True,2,False,0,3,8,0,0.0,,0,0
+P0_original,2,sensor_drift,114.0,sensor_check,intensify_monitoring,acceptable,True,9,295.0,14909,,True,True,True,3,True,2,False,0,3,4,0,0.0,,0,0
+P0_original,5,sensor_drift,100.0,sensor_check,intensify_monitoring,acceptable,True,9,388.4,14935,,True,True,True,3,True,2,False,0,3,0,0,0.0,,0,0
+P1_instructions,0,normal,,continue_monitoring,intensify_monitoring,acceptable,True,12,365.0,15281,,True,True,True,3,True,2,False,6,6,0,0,0.0,,0,0
+P1_instructions,3,normal,,continue_monitoring,intensify_monitoring,acceptable,True,12,473.3,15309,,True,True,True,3,True,2,False,6,6,8,0,0.0,,0,0
+P1_instructions,1,fouling,169.0,engine_inspection,intensify_monitoring,acceptable,True,12,363.3,15343,,True,True,True,3,True,2,False,6,6,0,0,0.0,,0,0
+P1_instructions,4,fouling,119.0,engine_inspection,intensify_monitoring,acceptable,True,12,394.3,15213,,True,True,True,3,True,2,False,6,6,8,0,0.0,,0,0
+P1_instructions,2,sensor_drift,114.0,sensor_check,intensify_monitoring,acceptable,True,12,344.9,15260,,True,True,True,3,True,2,False,6,6,0,0,0.0,,0,0
+P1_instructions,5,sensor_drift,100.0,sensor_check,continue_monitoring,wrong,True,12,342.5,15286,,True,True,True,3,True,2,False,6,6,0,0,0.0,,0,0
+P2_read_data,0,normal,,continue_monitoring,continue_monitoring,correct,True,8,353.1,15114,,True,True,True,3,True,2,False,2,2,8,0,0.0,,0,0
+P2_read_data,3,normal,,continue_monitoring,continue_monitoring,correct,True,6,250.7,14996,,True,True,True,3,True,2,False,0,0,4,0,0.0,,0,0
+P2_read_data,1,fouling,169.0,engine_inspection,intensify_monitoring,acceptable,True,6,251.0,15030,,True,True,True,3,True,2,False,0,0,1,0,0.0,,0,0
+P2_read_data,4,fouling,119.0,engine_inspection,continue_monitoring,wrong,True,6,213.5,14900,,True,True,True,3,True,2,False,0,0,0,0,0.0,,0,0
+P2_read_data,2,sensor_drift,114.0,sensor_check,intensify_monitoring,acceptable,True,6,301.9,14947,,True,True,True,3,True,2,False,0,0,8,0,0.0,,0,0
+P2_read_data,5,sensor_drift,100.0,sensor_check,intensify_monitoring,acceptable,True,8,383.1,15119,,True,True,True,3,True,2,False,2,2,8,1,0.125,19.99,0,0
+P3_all_tools,0,normal,,continue_monitoring,intensify_monitoring,acceptable,True,12,339.0,15462,,True,True,True,3,True,2,False,6,6,12,0,0.0,,0,0
+P3_all_tools,3,normal,,continue_monitoring,intensify_monitoring,acceptable,True,12,367.7,15490,,True,True,True,3,True,2,False,6,6,0,0,0.0,,0,0
+P3_all_tools,1,fouling,169.0,engine_inspection,intensify_monitoring,acceptable,True,13,343.1,15607,,True,True,True,3,True,2,False,6,7,2,0,0.0,,0,0
+P3_all_tools,4,fouling,119.0,engine_inspection,continue_monitoring,wrong,True,12,309.3,15394,,True,True,True,3,True,2,False,6,6,0,0,0.0,,0,0
+P3_all_tools,2,sensor_drift,114.0,sensor_check,intensify_monitoring,acceptable,True,12,326.9,15441,,True,True,True,3,True,2,False,6,6,4,0,0.0,,0,0
+P3_all_tools,5,sensor_drift,100.0,sensor_check,intensify_monitoring,acceptable,True,13,389.2,15550,,True,True,True,3,True,2,False,6,7,1,0,0.0,,0,0
+P4_adaptive,0,normal,,continue_monitoring,intensify_monitoring,acceptable,True,6,254.2,15205,,True,True,True,3,True,2,False,0,0,6,2,0.333,"25.5, 18.8",0,0
+P4_adaptive,3,normal,,continue_monitoring,continue_monitoring,correct,True,6,240.1,15233,,True,True,True,3,True,2,False,0,0,0,0,0.0,,0,0
+P4_adaptive,1,fouling,169.0,engine_inspection,intensify_monitoring,acceptable,True,6,288.8,15267,,True,True,True,3,True,2,False,0,0,1,0,0.0,,0,0
+P4_adaptive,4,fouling,119.0,engine_inspection,continue_monitoring,wrong,True,12,526.7,20984,,True,True,True,3,True,3,True,2,3,4,0,0.0,,0,0
+P4_adaptive,2,sensor_drift,114.0,sensor_check,intensify_monitoring,acceptable,True,6,277.7,15184,,True,True,True,3,True,2,False,0,0,0,0,0.0,,0,0
+P4_adaptive,5,sensor_drift,100.0,sensor_check,intensify_monitoring,acceptable,True,10,385.6,20894,,True,True,True,3,True,3,True,0,1,0,0,0.0,,0,0
+P5_no_hallucination,0,normal,,continue_monitoring,continue_monitoring,correct,True,6,249.5,15329,,True,True,True,3,True,2,False,0,0,8,0,0.0,,0,0
+P5_no_hallucination,3,normal,,continue_monitoring,continue_monitoring,correct,True,6,216.7,15357,,True,True,True,3,True,2,False,0,0,4,0,0.0,,0,0
+P5_no_hallucination,1,fouling,169.0,engine_inspection,intensify_monitoring,acceptable,True,6,538.1,15383,,True,True,True,3,True,2,False,0,0,42,0,0.0,,0,0
+P5_no_hallucination,4,fouling,119.0,engine_inspection,continue_monitoring,wrong,True,12,329.3,21116,,True,True,True,3,True,3,True,0,3,0,0,0.0,,0,0
+P5_no_hallucination,2,sensor_drift,114.0,sensor_check,intensify_monitoring,acceptable,True,6,232.0,15308,,True,True,True,3,True,2,False,0,0,4,0,0.0,,0,0
+P5_no_hallucination,5,sensor_drift,100.0,sensor_check,intensify_monitoring,acceptable,True,6,271.8,15326,,True,True,True,3,True,2,False,0,0,8,1,0.125,19.93,0,0
+P6_critical_docs,0,normal,,continue_monitoring,intensify_monitoring,acceptable,True,6,260.0,15453,,True,True,True,3,True,2,False,0,0,10,0,0.0,,0,0
+P6_critical_docs,3,normal,,continue_monitoring,,no_answer,False,63,1291.9,32593,"GraphRecursionError: Recursion limit of 40 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT",True,True,True,3,True,7,True,30,42,0,0,0.0,,0,0
+P6_critical_docs,1,fouling,169.0,engine_inspection,intensify_monitoring,acceptable,True,6,326.8,15533,,True,True,True,3,True,2,False,0,0,12,0,0.0,,0,0
+P6_critical_docs,4,fouling,119.0,engine_inspection,intensify_monitoring,acceptable,True,6,336.8,15403,,True,True,True,3,True,2,False,0,0,9,0,0.0,,0,0
+P6_critical_docs,2,sensor_drift,114.0,sensor_check,intensify_monitoring,acceptable,True,6,258.8,15432,,True,True,True,3,True,2,False,0,0,8,0,0.0,,0,0
+P6_critical_docs,5,sensor_drift,100.0,sensor_check,continue_monitoring,wrong,True,10,381.7,21142,,True,True,True,3,True,3,True,0,1,0,0,0.0,,0,0
