@@ -19,6 +19,7 @@ from .tools.baseline import decision_baseline
 from .tools.data import get_measure
 from .tools.estimation import estimation_indicateurs_mlp
 from .tools.marge_egt import marge_EGT
+from .tools.summary import resumer_fenetre
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS_DIR = ROOT / "docs"
@@ -67,14 +68,40 @@ def en_csv(table):
     return table.to_csv(index=False, float_format="%.6g")
 
 
+MESURES = ["HPC_Tout", "HP_Nmech", "HPC_Tin", "LPT_Tin", "Fuel_flow", "HPC_Pout_st"]
+CONDITIONS = ["DTAMB", "ALT", "MACH", "COMMAND"]
+NOMS_SANTE = {
+    "deg_CmpH_s_mapEff_in": "HPC efficiency delta",
+    "deg_CmpH_s_mapWc_in": "HPC corrected-flow delta",
+    "deg_TrbH_s_mapEff_in": "HPT efficiency delta",
+    "deg_TrbH_s_mapWc_in": "HPT corrected-flow delta",
+    "deg_TrbL_s_mapEff_in": "LPT efficiency delta",
+    "deg_TrbL_s_mapWc_in": "LPT corrected-flow delta",
+}
+GROUPES_SANTE = [
+    ("HPC efficiency and corrected flow", ["deg_CmpH_s_mapEff_in", "deg_CmpH_s_mapWc_in"]),
+    ("HPT efficiency and corrected flow", ["deg_TrbH_s_mapEff_in", "deg_TrbH_s_mapWc_in"]),
+    ("LPT efficiency and corrected flow", ["deg_TrbL_s_mapEff_in", "deg_TrbL_s_mapWc_in"]),
+]
+
+
 def construire_outils(observations, instant_decision, avec_baseline=False,
-                      refuser_repetitions=True):
+                      refuser_repetitions=True, mode_sortie="brut"):
     """Tools bound to one trajectory, already cut at the decision timestep.
 
     refuser_repetitions : a second call with the same tool and the same window
         returns a short reminder instead of the same data again (models tend to
         loop on identical calls, which fills the context).
+    mode_sortie : what the data tools return.
+        "brut"   : CSV rows (original behaviour, windows of at most FENETRE_MAX).
+        "resume" : per-variable statistics and sentences (mean per sub-window, slope,
+                   change between sub-windows, noise check); the window may then span
+                   the whole authorised history because the output size is constant.
+        "les_deux": the summary followed by the raw CSV (windows of at most FENETRE_MAX).
     """
+    resume = mode_sortie in ("resume", "les_deux")
+    brut = mode_sortie in ("brut", "les_deux")
+    maximum = FENETRE_MAX if brut else instant_decision + 1
     deja_servis = set()
 
     def unique(nom, debut, fin):
@@ -90,17 +117,17 @@ def construire_outils(observations, instant_decision, avec_baseline=False,
         # Error messages say how to fix the call: small models repeat a failing
         # call when the message does not give the corrected arguments.
         if not 0 <= debut <= fin <= instant_decision:
-            d = min(max(debut, 0), max(instant_decision - FENETRE_MAX + 1, 0))
-            f = min(d + FENETRE_MAX - 1, instant_decision)
+            d = min(max(debut, 0), max(instant_decision - maximum + 1, 0))
+            f = min(d + maximum - 1, instant_decision)
             raise ValueError(
                 f"Window {debut}-{fin} is outside the authorized history [0, {instant_decision}]. "
                 f"For example use debut={d}, fin={f}."
             )
-        if fin - debut >= FENETRE_MAX:
+        if fin - debut >= maximum:
             raise ValueError(
                 f"Window {debut}-{fin} contains {fin - debut + 1} timesteps (both ends included); "
-                f"the maximum is {FENETRE_MAX}. Use fin = debut + {FENETRE_MAX - 1}, "
-                f"for example debut={debut}, fin={debut + FENETRE_MAX - 1}."
+                f"the maximum is {maximum}. Use fin = debut + {maximum - 1}, "
+                f"for example debut={debut}, fin={debut + maximum - 1}."
             )
         lignes = observations.loc[observations["timestep"].between(debut, fin)].copy()
         if lignes.empty:
@@ -116,9 +143,14 @@ def construire_outils(observations, instant_decision, avec_baseline=False,
             "HPC_Tout", "HP_Nmech", "HPC_Tin", "LPT_Tin",
             "Fuel_flow", "HPC_Pout_st", "usable",
         ]
-        lignes = fenetre(debut, fin)[colonnes]
+        donnees = fenetre(debut, fin)
         unique("lire_observations", debut, fin)
-        return en_csv(lignes)
+        sortie = []
+        if resume:
+            sortie.append(resumer_fenetre(donnees, MESURES, "Observation summary", conditions=CONDITIONS))
+        if brut:
+            sortie.append(en_csv(donnees[colonnes]))
+        return "\n\n".join(sortie)
 
     @tool
     @renvoyer_erreurs
@@ -128,7 +160,15 @@ def construire_outils(observations, instant_decision, avec_baseline=False,
         unique("estimer_sante", debut, fin)
         resultat = estimation_indicateurs_mlp(donnees)
         resultat.insert(0, "timestep", donnees["timestep"].to_numpy())
-        return en_csv(resultat)
+        sortie = []
+        if resume:
+            resultat["usable"] = donnees["usable"].to_numpy()
+            sortie.append(resumer_fenetre(resultat, list(NOMS_SANTE), "Health-delta summary",
+                                          noms=NOMS_SANTE, groupes=GROUPES_SANTE))
+            resultat = resultat.drop(columns="usable")
+        if brut:
+            sortie.append(en_csv(resultat))
+        return "\n\n".join(sortie)
 
     @tool
     @renvoyer_erreurs
@@ -136,7 +176,14 @@ def construire_outils(observations, instant_decision, avec_baseline=False,
         """Calculate the educational thermal margin against 1150 K for up to 30 timesteps."""
         donnees = fenetre(debut, fin)
         unique("calculer_marge", debut, fin)
-        return en_csv(marge_EGT(donnees, temperature_limite=1150.0))
+        marge = marge_EGT(donnees, temperature_limite=1150.0)
+        sortie = []
+        if resume:
+            sortie.append(resumer_fenetre(marge, ["marge_EGT"], "Thermal-margin summary (K, limit 1150 K)",
+                                          noms={"marge_EGT": "EGT margin"}))
+        if brut:
+            sortie.append(en_csv(marge))
+        return "\n\n".join(sortie)
 
     outils = [lire_observations, estimer_sante, calculer_marge]
 
@@ -230,12 +277,14 @@ def lancer_agent(
     prompt=None,
     question=None,
     refuser_repetitions=True,
+    mode_sortie="brut",
 ):
     """Run the agent on one case and return a trace dictionary.
 
     prompt : None for the default `prompt_systeme`, or a function
         (instant_decision, documents) -> system prompt string.
     question : user message; None for the default QUESTION.
+    mode_sortie : "brut" (CSV rows), "resume" (statistics + sentences) or "les_deux".
     """
     observations = get_measure(trajectory_id)
     observations = observations.loc[observations["timestep"] <= instant_decision].copy()
@@ -251,7 +300,7 @@ def lancer_agent(
     agent = create_agent(
         model=llm,
         tools=construire_outils(observations, instant_decision, avec_baseline,
-                                refuser_repetitions),
+                                refuser_repetitions, mode_sortie),
         system_prompt=(prompt or prompt_systeme)(instant_decision, charger_documents()),
     )
     question = question or QUESTION
@@ -264,6 +313,7 @@ def lancer_agent(
         "think": think,
         "avec_baseline": avec_baseline,
         "refuser_repetitions": refuser_repetitions,
+        "mode_sortie": mode_sortie,
         "erreur": None,
         "appels_outils": [],
         "conclusion": None,

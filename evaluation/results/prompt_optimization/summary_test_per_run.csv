@@ -1,0 +1,13 @@
+config,trajectory_id,scenario,attendue,recommandation,note,format_respecte,nb_appels_outils,duree_s,tokens_entree_max,erreur,lit_ancien,lit_recent,lit_donnees,outils_utilises,tous_outils,fenetres_distinctes,lecture_adaptative,appels_repetes,erreurs_outils,nombres_cites,nombres_non_appuyes,taux_non_appuyes,exemples_non_appuyes,timesteps_futurs,docs_critiques_cites
+P5_raw,0,normal,continue_monitoring,continue_monitoring,correct,True,6,249.5,15329,,True,True,True,3,True,2,False,0,0,8,0,0.0,,0,0
+P5_summary,0,normal,continue_monitoring,continue_monitoring,correct,True,6,241.1,7151,,False,False,False,3,True,0,False,0,0,0,0,0.0,,0,0
+P5_raw,1,fouling,engine_inspection,intensify_monitoring,acceptable,True,6,538.1,15383,,True,True,True,3,True,2,False,0,0,42,0,0.0,,0,0
+P5_summary,1,fouling,engine_inspection,intensify_monitoring,acceptable,True,6,229.9,7195,,False,False,False,3,True,0,False,0,0,0,0,0.0,,0,0
+P5_raw,2,sensor_drift,sensor_check,intensify_monitoring,acceptable,True,6,232.0,15308,,True,True,True,3,True,2,False,0,0,4,0,0.0,,0,0
+P5_summary,2,sensor_drift,sensor_check,intensify_monitoring,acceptable,True,6,230.5,7165,,False,False,False,3,True,0,False,0,0,6,6,1.0,"799.4, 804.1, 1123, 1129, 26.71, 20.69",0,0
+P5_raw,3,normal,continue_monitoring,continue_monitoring,correct,True,6,216.7,15357,,True,True,True,3,True,2,False,0,0,4,0,0.0,,0,0
+P5_summary,3,normal,continue_monitoring,continue_monitoring,correct,True,6,236.7,7120,,False,False,False,3,True,0,False,0,0,0,0,0.0,,0,0
+P5_raw,4,fouling,engine_inspection,continue_monitoring,wrong,True,12,329.3,21116,,True,True,True,3,True,3,True,0,3,0,0,0.0,,0,0
+P5_summary,4,fouling,engine_inspection,continue_monitoring,wrong,True,6,225.6,7110,,False,False,False,3,True,0,False,0,0,0,0,0.0,,0,0
+P5_raw,5,sensor_drift,sensor_check,intensify_monitoring,acceptable,True,6,271.8,15326,,True,True,True,3,True,2,False,0,0,8,1,0.125,19.93,0,0
+P5_summary,5,sensor_drift,sensor_check,continue_monitoring,wrong,True,6,256.8,7194,,False,False,False,3,True,0,False,0,0,2,2,1.0,"799.2, 802.9",0,0
