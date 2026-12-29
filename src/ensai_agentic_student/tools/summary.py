@@ -122,8 +122,10 @@ def _vers_texte(rows, unite_pente):
         ws = r["fenetres"]
         moyennes = " -> ".join(_nombre(w["moy"]) for w in ws)
         total = ws[-1]["moy"] - ws[0]["moy"]
-        phrase = f"- {r['nom']}: mean {moyennes}; total change {_signe(total)}"
+        phrase = f"- {r['nom']}: mean {moyennes}"
         if len(ws) > 1:
+            entre = ", ".join(_signe(c["diff"]) for c in r["changements"])
+            phrase += f"; change between sub-windows {entre} (total {_signe(total)})"
             pentes = ", ".join(_signe(w["pente"] * unite_pente) for w in ws)
             phrase += f"; rate per {unite_pente} flights {pentes}: {_forme(ws)}"
         if r["ignorees"]:
