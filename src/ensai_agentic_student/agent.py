@@ -1,7 +1,8 @@
 """Reusable single agent (LangChain + Ollama) with the project tools.
 
-Based on examples/agent_minimal.py. The system prompt and the question can be
-replaced (see `lancer_agent`), e.g. to compare prompt variants in
+Based on examples/agent_minimal.py. The default rules of the agent are written in
+prompts/agent_rules.md. The system prompt and the question can be replaced
+(see `lancer_agent`), e.g. to compare prompt variants in
 notebooks/02_prompt_optimization.ipynb.
 
 The agent only sees observations up to the decision timestep, the documents in
@@ -23,6 +24,7 @@ from .tools.summary import resumer_fenetre
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS_DIR = ROOT / "docs"
+REGLES_PATH = ROOT / "prompts" / "agent_rules.md"
 FENETRE_MAX = 30
 
 RECOMMANDATIONS = {
@@ -186,6 +188,10 @@ def construire_outils(observations, instant_decision, avec_baseline=False,
         return "\n\n".join(sortie)
 
     outils = [lire_observations, estimer_sante, calculer_marge]
+    if not brut:    # the 30-timestep limit of the docstrings only applies to raw rows
+        for o in outils:
+            o.description = o.description.replace(
+                "up to 30 timesteps", "up to the whole authorized history")
 
     if avec_baseline:
         @tool
@@ -200,7 +206,27 @@ def construire_outils(observations, instant_decision, avec_baseline=False,
     return outils
 
 
+def prompt_regles(instant_decision, documents, chemin=REGLES_PATH):
+    """System prompt built from the rules in prompts/agent_rules.md.
+
+    The rules describe the summary outputs (mode_sortie="resume"). Placeholders:
+    {t} decision timestep, {t0} start of the last 30 flights, {tm} middle of the
+    history, {choix} allowed recommendations.
+    """
+    regles = Path(chemin).read_text(encoding="utf-8")
+    valeurs = {
+        "t": instant_decision,
+        "t0": max(instant_decision - FENETRE_MAX + 1, 0),
+        "tm": instant_decision // 2,
+        "choix": "; ".join(RECOMMANDATIONS),
+    }
+    for nom, valeur in valeurs.items():
+        regles = regles.replace("{" + nom + "}", str(valeur))
+    return regles + "\n\n# Documents\n\n" + documents
+
+
 def prompt_systeme(instant_decision, documents):
+    """Original prompt, kept as the P0 reference of notebook 02."""
     choix = "; ".join(RECOMMANDATIONS)
     return (
         "You are an aircraft engine analysis assistant for an educational exercise. "
@@ -272,20 +298,24 @@ def lancer_agent(
     num_ctx=32768,
     think=None,
     avec_baseline=False,
-    recursion_limit=20,
+    recursion_limit=40,
     afficher=None,
     prompt=None,
     question=None,
     refuser_repetitions=True,
-    mode_sortie="brut",
+    mode_sortie=None,
 ):
     """Run the agent on one case and return a trace dictionary.
 
-    prompt : None for the default `prompt_systeme`, or a function
+    prompt : None for the rules of prompts/agent_rules.md (`prompt_regles`), or a function
         (instant_decision, documents) -> system prompt string.
     question : user message; None for the default QUESTION.
     mode_sortie : "brut" (CSV rows), "resume" (statistics + sentences) or "les_deux".
+        None: "resume" with the default prompt, "brut" with a custom prompt (as in the
+        earlier experiments).
     """
+    if mode_sortie is None:
+        mode_sortie = "resume" if prompt is None else "brut"
     observations = get_measure(trajectory_id)
     observations = observations.loc[observations["timestep"] <= instant_decision].copy()
 
@@ -301,7 +331,7 @@ def lancer_agent(
         model=llm,
         tools=construire_outils(observations, instant_decision, avec_baseline,
                                 refuser_repetitions, mode_sortie),
-        system_prompt=(prompt or prompt_systeme)(instant_decision, charger_documents()),
+        system_prompt=(prompt or prompt_regles)(instant_decision, charger_documents()),
     )
     question = question or QUESTION
 

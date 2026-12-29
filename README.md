@@ -78,6 +78,7 @@ These additional tools should be implemented as functions that the agent can cal
 | `models/best_model.pt` | Model weights and scalers |
 | `data/trajectories/` | Data available in your installation |
 | `docs/` | Knowledge available to the agents |
+| `prompts/agent_rules.md` | Rules given to the agent in its system prompt |
 | `notebooks/` | Getting started and data exploration |
 
 The `docs/` directory is a resource for the agents. This README describes the assignment and implementation choices for students.
